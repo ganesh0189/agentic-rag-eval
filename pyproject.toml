@@ -1,0 +1,57 @@
+[project]
+name = "agentic-rag-eval"
+version = "0.1.0"
+description = "Agentic RAG over Paul Graham essays, benchmarking 3 chunking strategies with RAGAS"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Orchestration
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-anthropic>=0.2.0",
+    "langchain-experimental>=0.3.0",  # SemanticChunker lives here
+
+    # Models / APIs
+    "openai>=1.50.0",
+    "anthropic>=0.40.0",
+
+    # Vector store
+    "faiss-cpu>=1.8.0",
+
+    # Evaluation
+    "ragas>=0.2.0",
+    "datasets>=3.0.0",  # ragas builds on this
+
+    # Scraping (M1)
+    "requests>=2.32.0",
+    "beautifulsoup4>=4.12.0",
+
+    # Schemas + env
+    "pydantic>=2.8.0",
+    "python-dotenv>=1.0.0",
+
+    # Tokenization (for fixed-size chunker)
+    "tiktoken>=0.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.0",
+    "ipykernel>=6.29.0",
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_eval"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
